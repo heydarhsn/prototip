@@ -1,6 +1,8 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%;background:#0F0F0F;color:#fff;font:400 16px/24px -apple-system,BlinkMacSystemFont,Roboto,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* iOS saat zolağının rəngini bu elementdən götürür, yoxsa blur qoyur */
+.strip{position:fixed;top:0;left:0;right:0;height:12px;background-color:#0F0F0F;pointer-events:none;z-index:1}
 main{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 header{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 12px}
 h1{font-size:28px;line-height:36px;font-weight:700}

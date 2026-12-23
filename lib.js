@@ -30,7 +30,21 @@
     return [...found];
   }
 
-  const api = { titleOf, withPlayer, idFromPath, externalFiles };
+  // [[css rəngi, opacity], …] yuxarıdan aşağıya → gözün gördüyü bir rəng (dibi ağ)
+  function flatten(layers) {
+    let out = [0, 0, 0], left = 1;
+    for (const [css, opacity] of [...layers, ["rgb(255, 255, 255)", 1]]) {
+      const m = /^rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)$/.exec(css);
+      if (!m) continue;
+      const a = (m[4] === undefined ? 1 : +m[4]) * opacity;
+      out = out.map((v, i) => v + left * a * m[i + 1]);
+      left *= 1 - a;
+      if (left < 0.004) break;
+    }
+    return `rgb(${out.map(Math.round).join(",")})`;
+  }
+
+  const api = { titleOf, withPlayer, idFromPath, externalFiles, flatten };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.PleyerLib = api;
 })(typeof self !== "undefined" ? self : globalThis);

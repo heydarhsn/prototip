@@ -16,6 +16,19 @@
     if (!/viewport-fit/.test(v.content)) v.content += ",viewport-fit=cover";
   });
 
+  // Saat zolağının rəngi. iOS onu səhifənin yuxarısındakı sabit elementin background-color-undan götürür və
+  // belə element olmasa oraya blur qoyur. Zolaq görünmür (background-clip: text), yalnız rəngi bildirir.
+  const strip = document.createElement("div");
+  strip.id = "pleyer-strip";
+  strip.style.cssText = "all:initial;position:fixed;top:0;left:0;right:0;height:12px;z-index:2147483646;pointer-events:none;background-color:#fff;-webkit-background-clip:text;background-clip:text";
+  const opacityOf = el => { let o = 1; for (; el; el = el.parentElement) o *= +getComputedStyle(el).opacity; return o; };
+  function tint() {
+    if (document.hidden) return;
+    const c = PleyerLib.flatten(document.elementsFromPoint(innerWidth / 2, 3).map(el => [getComputedStyle(el).backgroundColor, opacityOf(el)]));
+    if (c !== strip.dataset.c) strip.style.backgroundColor = strip.dataset.c = c;
+  }
+  addEventListener("DOMContentLoaded", () => { document.documentElement.appendChild(strip); tint(); setInterval(tint, 200); });
+
   let timer = 0, from = null;
   const stop = () => { clearTimeout(timer); timer = 0; from = null; };
   const points = e => [...e.touches].map(t => [t.clientX, t.clientY]);
