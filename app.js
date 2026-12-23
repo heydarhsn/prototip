@@ -30,8 +30,17 @@ async function render() {
   }));
 }
 
+// Prototipi service worker verir: hazır deyilsə gözlə, alınmasa səbəbini de
+async function ready() {
+  if (!("serviceWorker" in navigator)) return false;
+  if ((await navigator.serviceWorker.getRegistration())?.active) return true;
+  say("Hazırlanır…");
+  try { await navigator.serviceWorker.register("sw.js"); } catch { return false; }
+  return Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise(r => setTimeout(() => r(false), 10000))]);
+}
+
 async function start(id) {
-  await navigator.serviceWorker.ready;
+  if (!await ready()) return say("Prototip açılmadı. İnternetə qoşulub yenidən toxun.");
   localStorage.clear(); sessionStorage.clear();   // hər açılış təmiz başlayır
   location.replace(`p/${id}/`);                   // replace: soldan sürüşdürmə siyahıya qaytarmasın
 }
