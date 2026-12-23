@@ -19,14 +19,19 @@ self.PleyerDB = (() => {
       t.onerror = t.onabort = () => no(t.error || new Error("yaddaş xətası"));
     });
   }
+  const MAC = "_mac";   // qoşulmuş kompüter: { url, removed: { id: v } }
   const newId = () => [...crypto.getRandomValues(new Uint8Array(4))].map(b => b.toString(16).padStart(2, "0")).join("");
-  const list = async () => (await tx("readonly", m => m.getAll())).sort((a, b) => b.addedAt - a.addedAt);
+  const list = async () => (await tx("readonly", m => m.getAll())).filter(x => x.id !== MAC).sort((a, b) => b.addedAt - a.addedAt);
   return {
     list,
     get: id => tx("readonly", (m, h) => h.get(id)),
-    async save({ name, title, html }) {
-      const old = (await list()).find(x => x.name === name);
-      const meta = { id: old ? old.id : newId(), name, title, size: html.length, addedAt: Date.now() };
+    meta: id => tx("readonly", m => m.get(id)),
+    mac: () => tx("readonly", m => m.get(MAC)),
+    setMac: x => tx("readwrite", m => { x ? m.put({ ...x, id: MAC }) : m.delete(MAC); }),
+    // id və v yalnız kompüterdən gələn fayllarda olur; əl ilə əlavə olunan onları əvəz etmir
+    async save({ name, title, html, id, v }) {
+      const old = (await list()).find(x => id ? x.id === id : !x.v && x.name === name);
+      const meta = { id: id || (old ? old.id : newId()), name, title, size: html.length, addedAt: Date.now(), ...(v ? { v } : {}) };
       await tx("readwrite", (m, h) => { m.put(meta); h.put(html, meta.id); });
       return { ...meta, replaced: !!old };
     },

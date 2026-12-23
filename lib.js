@@ -52,7 +52,20 @@
     if (v) store.setItem(SIZE, v);
   }
 
-  const api = { titleOf, withPlayer, idFromPath, externalFiles, flatten, SIZE, wipe };
+  // Kompüterə qoşulma kodu: <ad>.local:<port>/<24 simvol>. Yalnız yerli şəbəkə ünvanı qəbul olunur.
+  function macCode(text) {
+    const m = /(?:^|[\s/])([a-z0-9-]+\.local:\d{2,5}\/[a-f0-9]{24})(?![a-z0-9])/i.exec(String(text || ""));
+    return m ? m[1].toLowerCase() : null;
+  }
+  const macItems = list => (Array.isArray(list) ? list : []).filter(x => x && /^m[a-f0-9]{8}$/.test(x.id) && /^[a-f0-9]{12}$/.test(x.v) && typeof x.name === "string");
+  // Hansılar götürülməlidir: telefonda olmayan və ya versiyası fərqli olan. Silinən yalnız yeni versiyası çıxanda qayıdır.
+  function macDiff(remote, local, removed = {}) {
+    const have = new Map(local.map(x => [x.id, x.v]));
+    return remote.filter(x => have.get(x.id) !== x.v && removed[x.id] !== x.v);
+  }
+  const pollDelay = miss => miss === 0 ? 1000 : miss <= 3 ? 2000 : 15000;
+
+  const api = { titleOf, withPlayer, idFromPath, externalFiles, flatten, SIZE, wipe, macCode, macItems, macDiff, pollDelay };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.PleyerLib = api;
 })(typeof self !== "undefined" ? self : globalThis);

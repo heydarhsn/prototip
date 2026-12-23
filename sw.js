@@ -1,6 +1,6 @@
 importScripts("lib.js", "db.js");
-const CACHE = "pleyer-v4";   // app/ dəyişəndə artır
-const SHELL = ["./", "app.css", "app.js", "lib.js", "db.js", "overlay.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
+const CACHE = "pleyer-v5";   // app/ dəyişəndə artır
+const SHELL = ["./", "app.css", "app.js", "lib.js", "db.js", "overlay.js", "mac.js", "live.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 const SCOPE = new URL("./", self.location).pathname;
 
 self.addEventListener("install", e => e.waitUntil((async () => {
@@ -17,7 +17,9 @@ self.addEventListener("activate", e => e.waitUntil((async () => {
 async function prototype(id) {
   const html = await PleyerDB.get(id);
   if (html === undefined) return Response.redirect(SCOPE, 302);
-  return new Response(PleyerLib.withPlayer(html, `<script src="${SCOPE}lib.js"></script><script src="${SCOPE}overlay.js"></script>`),
+  const js = (f, data = "") => `<script src="${SCOPE}${f}"${data}></script>`, { v } = await PleyerDB.meta(id) || {};
+  const live = v ? js("db.js") + js("mac.js") + js("live.js", ` data-id="${id}" data-v="${v}"`) : "";
+  return new Response(PleyerLib.withPlayer(html, js("lib.js") + js("overlay.js") + live),
     { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
