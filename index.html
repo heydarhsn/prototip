@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F0F0F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Prototip">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Prototip</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<section id="install" hidden>
+  <img src="icon-180.png" alt="" width="88" height="88">
+  <h1>Ekrana əlavə et</h1>
+  <ol>
+    <li>Safari-də paylaşma düyməsinə bas</li>
+    <li>«Add to Home Screen» seç</li>
+    <li>Ekrandakı «Prototip» ikonundan aç</li>
+  </ol>
+</section>
+<main id="library" hidden>
+  <header><h1>Prototiplər</h1><button id="edit" type="button" hidden>Düzəlt</button></header>
+  <ul id="list"></ul>
+  <div id="empty" hidden><h2>Hələ prototip yoxdur</h2><p>HTML faylı əlavə et, tətbiq kimi açılacaq.</p></div>
+  <div class="bottom">
+    <p id="msg" role="status" hidden></p>
+    <label class="add" id="add"><input id="file" type="file" accept=".html,.htm,text/html" multiple><span>HTML əlavə et</span></label>
+    <p class="hint">Prototipdən çıxmaq üçün iki barmağını ekranda saxla</p>
+  </div>
+</main>
+<script src="lib.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
