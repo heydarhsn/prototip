@@ -44,7 +44,15 @@
     return `rgb(${out.map(Math.round).join(",")})`;
   }
 
-  const api = { titleOf, withPlayer, idFromPath, externalFiles, flatten };
+  // Prototipin yaddaşını təmizləyir, istifadəçinin seçdiyi ölçü («Tam ekran» / «Real ölçü») qalır
+  const SIZE = "pleyer-size";
+  function wipe(store) {
+    const v = store.getItem(SIZE);
+    store.clear();
+    if (v) store.setItem(SIZE, v);
+  }
+
+  const api = { titleOf, withPlayer, idFromPath, externalFiles, flatten, SIZE, wipe };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.PleyerLib = api;
 })(typeof self !== "undefined" ? self : globalThis);

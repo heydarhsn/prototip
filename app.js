@@ -41,7 +41,7 @@ async function ready() {
 
 async function start(id) {
   if (!await ready()) return say("Prototip açılmadı. İnternetə qoşulub yenidən toxun.");
-  localStorage.clear(); sessionStorage.clear();   // hər açılış təmiz başlayır
+  PleyerLib.wipe(localStorage); sessionStorage.clear();   // hər açılış təmiz başlayır
   location.replace(`p/${id}/`);                   // replace: soldan sürüşdürmə siyahıya qaytarmasın
 }
 

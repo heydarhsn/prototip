@@ -1,5 +1,5 @@
 importScripts("lib.js", "db.js");
-const CACHE = "pleyer-v3";   // app/ dəyişəndə artır
+const CACHE = "pleyer-v4";   // app/ dəyişəndə artır
 const SHELL = ["./", "app.css", "app.js", "lib.js", "db.js", "overlay.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 const SCOPE = new URL("./", self.location).pathname;
 
